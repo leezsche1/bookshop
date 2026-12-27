@@ -1,0 +1,7 @@
+rootProject.name = 'bookshopEx'
+
+include 'service'
+include 'service:book'
+include 'service:order'
+include 'service:book2'
+include 'service:order2'
