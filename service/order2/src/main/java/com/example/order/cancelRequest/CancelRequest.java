@@ -14,14 +14,14 @@ public class CancelRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long orderId;
-    private LocalDateTime cancelTime;
+    private LocalDateTime createdAt;
 
     private CancelRequest () {}
 
     public static CancelRequest create(Long orderId) {
         CancelRequest cancelRequest = new CancelRequest();
         cancelRequest.orderId = orderId;
-        cancelRequest.cancelTime = LocalDateTime.now();
+        cancelRequest.createdAt = LocalDateTime.now();
         return cancelRequest;
     }
 
