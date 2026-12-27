@@ -4,6 +4,6 @@ import java.util.List;
 
 public record BookReserveApiRequestDTO(String requestId, List<ReserveItem> items) {
 
-    public record ReserveItem(Long bookId, Long reservedQuantity) {}
+    public record ReserveItem(Long bookId, Long reserveQuantity) {}
 
 }
