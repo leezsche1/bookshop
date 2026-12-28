@@ -36,7 +36,7 @@ public class OrderCancelScheduler {
             try{
                 orderService.cancelOrder(order.getId());
             } catch (Exception e) {
-                log.error("성공한 주문으로서 주문만료 처리 실패입니다.", e);
+                log.error("만료처리 실패", e);
             }
 
         }
