@@ -34,7 +34,7 @@ import static org.mockito.Mockito.when;
 
 
 @SpringBootTest
-class OrderServiceTest {
+class OrderServiceOutboxTest {
 
     @Autowired
     OrderService orderService;
