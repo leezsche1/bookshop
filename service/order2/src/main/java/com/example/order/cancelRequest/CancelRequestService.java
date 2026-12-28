@@ -12,7 +12,7 @@ public class CancelRequestService {
 
     @Transactional
     public void deleteCancelRequest(Long orderId) {
-        cancelRequestRepository.deleteById(orderId);
+        cancelRequestRepository.deleteByOrderId(orderId);
     }
 
 }

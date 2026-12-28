@@ -3,6 +3,7 @@ package com.example.order.service;
 import com.example.order.domain.Order;
 import com.example.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
@@ -11,6 +12,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class OrderCancelScheduler {
 
     private final OrderService orderService;
@@ -31,7 +33,11 @@ public class OrderCancelScheduler {
         for (Order order : orders) {
 
             // Book 예약 취소
-            orderService.cancelOrder(order.getId());
+            try{
+                orderService.cancelOrder(order.getId());
+            } catch (Exception e) {
+                log.error("성공한 주문으로서 주문만료 처리 실패입니다.", e);
+            }
 
         }
 

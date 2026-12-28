@@ -11,4 +11,6 @@ public interface CancelRequestRepository extends JpaRepository<CancelRequest, Lo
             LocalDateTime createdAt,
             Pageable pageable
     );
+
+    void deleteByOrderId(Long orderId);
 }

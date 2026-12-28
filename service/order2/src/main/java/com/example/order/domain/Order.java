@@ -56,9 +56,11 @@ public class Order {
     }
 
     public void cancel() {
-        if (this.status != OrderStatus.RESERVED) {
+        if (this.status != OrderStatus.CREATED &&
+                this.status != OrderStatus.RESERVED) {
             throw new IllegalStateException("취소할 수 없는 주문입니다.");
         }
+
         this.status = OrderStatus.CANCELLED;
     }
 

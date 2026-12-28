@@ -2,6 +2,7 @@ package com.example.order.cancelRequest;
 
 import com.example.order.service.OrderService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
@@ -11,6 +12,7 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class CancelRequestScheduler {
 
     private final CancelRequestRepository cancelRequestRepository;
@@ -25,7 +27,11 @@ public class CancelRequestScheduler {
         );
 
         for (CancelRequest cancelRequest : cancelRequests) {
-            orderService.sendAndDeleteRequest(cancelRequest.getOrderId());
+            try{
+                orderService.sendAndDeleteRequest(cancelRequest.getOrderId());
+            } catch (Exception e) {
+                log.error("취소 재시도 실패", e);
+            }
         }
     }
 }
