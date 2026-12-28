@@ -25,7 +25,7 @@ public class CancelRequestScheduler {
         );
 
         for (CancelRequest cancelRequest : cancelRequests) {
-            orderService.cancelOrder(cancelRequest.getOrderId());
+            orderService.sendAndDeleteRequest(cancelRequest.getOrderId());
         }
     }
 }

@@ -94,6 +94,10 @@ public class OrderService {
 
         orderStateService.cancel(orderId);
 
+        sendAndDeleteRequest(orderId);
+    }
+
+    public void sendAndDeleteRequest(Long orderId) {
         BookReserveCancelApiRequestDTO bookReserveCancelApiRequestDTO =
                 new BookReserveCancelApiRequestDTO(String.valueOf(orderId));
         bookApiClient.cancel(bookReserveCancelApiRequestDTO);
