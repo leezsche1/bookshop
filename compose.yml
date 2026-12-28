@@ -1,13 +1,25 @@
 services:
+
   mysql:
     image: mysql:8.4
-    container_name: bookshop-mysql
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     environment:
-      MYSQL_ROOT_PASSWORD: root
-    volumes:
-      - mysql-data:/var/lib/mysql
+      MYSQL_ROOT_PASSWORD: "1234"
+      MYSQL_ROOT_HOST: "%"
 
-volumes:
-  mysql-data:
+  redis:
+    image: redis:7.4
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  kafka:
+    image: apache/kafka:3.8.0
+    ports:
+      - "127.0.0.1:9092:9092"
+
+
+  ##각 컨테이너는 최소한의 실행을 위한 설정만 가지고 있다.
+  ##컨테이너를 실행하면 mysql에서 직접 데이터 베이스를 설정해야하며,
+  ##카프카도 토픽생성과 파티션 생성을 직접 해줘야 한다.
+  ##다음은 카프카 각각의 명령어다.
